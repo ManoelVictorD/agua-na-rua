@@ -1,0 +1,29 @@
+{
+  "nome": "agua-na-rua",
+  "tipo_interface": "IoT",
+  "secoes": [
+    "medidor-topo",
+    "formulario",
+    "resultado",
+    "salvos",
+    "fontes"
+  ],
+  "header_nav": "marca-esquerda",
+  "cards": {
+    "geometria": "medidor-nivel",
+    "raio": "12px",
+    "sombra": "nenhuma",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "'Liberation Sans', Arial, sans-serif",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "barra-nivel",
+  "rolagem": "pagina-unica"
+}

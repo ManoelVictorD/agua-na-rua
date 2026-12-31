@@ -1,0 +1,16 @@
+# Água na Rua
+
+> IoT de alerta de alagamento local: sensor de nível ESP32 com firmware, telemetria MQTT, limiar por rua, tempo até o limiar, autonomia de bateria e painel de simulação para morador e comércio.
+
+## Documentação
+
+- [README.md](https://github.com/ManoelVictorD/agua-na-rua/blob/main/README.md): visão geral, uso e verificação
+- [docs/PRODUTO.md](https://github.com/ManoelVictorD/agua-na-rua/blob/main/docs/PRODUTO.md): dor, recorte e decisão
+- [docs/MATRIZ-TESTES.md](https://github.com/ManoelVictorD/agua-na-rua/blob/main/docs/MATRIZ-TESTES.md): matriz de testes por camada
+- [docs/DESIGN.md](https://github.com/ManoelVictorD/agua-na-rua/blob/main/docs/DESIGN.md): identidade e design
+- [THREAT-MODEL.md](https://github.com/ManoelVictorD/agua-na-rua/blob/main/THREAT-MODEL.md): modelo de ameaças
+- [SECURITY.md](https://github.com/ManoelVictorD/agua-na-rua/blob/main/SECURITY.md): política de segurança
+
+## Código
+
+- [Repositório](https://github.com/ManoelVictorD/agua-na-rua): código, testes e workflows do CI

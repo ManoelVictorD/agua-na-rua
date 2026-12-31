@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Água na Rua - Sensor local que avisa antes de a água entrar</title>
+<meta name="description" content="IoT de alerta de alagamento local: sensor de nível ESP32 com firmware, telemetria MQTT, limiar por rua, tempo até o limiar, autonomia de bateria e painel de simulação para morador e comércio.">
+<meta name="theme-color" content="#eaf4f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Água na Rua">
+<meta property="og:description" content="IoT de alerta de alagamento local: sensor de nível ESP32 com firmware, telemetria MQTT, limiar por rua, tempo até o limiar, autonomia de bateria e painel de simulação para morador e comércio.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Água na Rua", "url": "https://manoelvictord.github.io/agua-na-rua/", "description": "IoT de alerta de alagamento local: sensor de nível ESP32 com firmware, telemetria MQTT, limiar por rua, tempo até o limiar, autonomia de bateria e painel de simulação para morador e comércio.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-medidor">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="Água na Rua: Sensor local que avisa antes de a água entrar">
+      <p class="marca-nome" aria-hidden="true">Água na Rua</p>
+      <p class="marca-tipo" aria-hidden="true">IoT · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">Temporais no Sul · acumulados de 100 a 250 mm na virada, INMET</p>
+      <h1>Sensor local que avisa antes de a água entrar</h1>
+      <p class="sub">Temporal alaga rua e córrego <strong>sem sensor local</strong> avisando morador e comércio antes de a água entrar. Aqui o nível, a taxa de subida e o limiar viram alerta, payload de telemetria e plano de instalação com firmware ESP32 no repositório.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-nivelCm">Nível atual da água em cm</label><input id="campo-nivelCm" name="nivelCm" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-taxaCmH">Taxa de subida em cm por hora</label><input id="campo-taxaCmH" name="taxaCmH" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-limiarCm">Limiar de alerta em cm</label><input id="campo-limiarCm" name="limiarCm" type="number" step="any" inputmode="decimal" aria-describedby="ajuda-limiarCm"><p class="ajuda" id="ajuda-limiarCm">Altura em que a água entra em casa, loja ou fecha a rua.</p></div>
+        <div class="campo"><label for="campo-bateriaPct">Bateria do sensor em percentual</label><input id="campo-bateriaPct" name="bateriaPct" type="number" step="any" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-tipoLocal">Local monitorado</label><select id="campo-tipoLocal" name="tipoLocal"><option value="rua">Rua</option><option value="comercio">Comércio</option><option value="casa">Casa</option><option value="corrego">Córrego</option></select></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>chuva</strong>: INMET (28 e 29/12/2026): Região Sul com os maiores acumulados do país entre 28/12/2026 e 04/01/2027, de 100 a 200 mm em áreas do Rio Grande do Sul e de Santa Catarina e pontos perto de 250 mm no noroeste gaúcho (fonte de 29/12/2026).</li>
+        <li><strong>sensor</strong>: Projeto deste repositório (31/12/2026): sensor ultrassônico em ESP32, MQTT sobre TLS com credencial por aparelho, watchdog, atualização assinada e telemetria mínima sem dado pessoal (fonte de 31/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>Água na Rua · código aberto em <a href="https://github.com/ManoelVictorD/agua-na-rua">github.com/ManoelVictorD/agua-na-rua</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
