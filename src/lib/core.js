@@ -120,7 +120,7 @@ export function avaliar(e, hoje) {
     alerta === 'vermelho' ? 'Água no limiar ou acima. Avisar morador e comércio agora, tirar mercadória e veiculo do ponto baixo e não atravessar a rua alagada.' : alerta === 'laranja' ? 'Água perto do limiar ou chegando nele em até uma hora. Preparar aviso, subir o que estraga e deixar rota de saída livre.' : 'Nível abaixo da metade do limiar ou subindo devagar. Manter leitura e calibração em dia.', 'chuva'));
   r.sinais.push(sinal(e.bateriaPct < 20 ? 'grave' : e.bateriaPct < 40 ? 'atencao' : 'ok', 'Bateria do sensor',
     e.bateriaPct < 20 ? `Bateria em ${numero(e.bateriaPct)}%: o sensor pode morrer justo no temporal. Trocar ou carregar hoje.` : `Bateria em ${numero(e.bateriaPct)}%, autonomia estimada de ${autonomia} horas com leitura a cada ${intervalo} minutos.`, 'sensor'));
-  r.sinais.push(sinal('ok', 'Telemetria mínima e assinável', 'O payload leva nivel, taxa, limiar, bateria e alerta, sem nome, sem endereco fino e sem imagem. No firmware, MQTT sobre TLS com credencial por aparelho e atualização assinada.', 'sensor'));
+  r.sinais.push(sinal('ok', 'Telemetria mínima e assinável', 'O payload leva nivel, taxa, limiar, bateria e alerta, sem nome, sem endereço fino e sem imagem. No firmware, MQTT sobre TLS com credencial por aparelho e atualização assinada.', 'sensor'));
   r.listaConferencia = [
     'Instalar o sensor acima do nível histórico da rua, com regua física ao lado para conferir.',
     'Calibrar com duas medições reais: rua seca e água conhecida.',
