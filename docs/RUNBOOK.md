@@ -1,25 +1,48 @@
-# Operação do dia a dia do Água na Rua
+# Operação do Água na Rua
 
-Produto do tipo IoT, lote de 31/12/2026, row 4008 do Painel de Publicações, aprovado por Manoel em 31/12/2026 na retomada integral dos lotes nomeados.
+Quem mantém o sensor da rua usa este roteiro quando o painel discorda
+da água na calçada. O produto junta firmware ESP32, telemetria MQTT e
+o painel de simulação publicado; cada parte falha de um jeito próprio.
 
-## Dor e recorte
+## Subir uma versão nova do painel
 
-Temporais no Sul com chuva intensa e acumulados de 100 a 250 mm na virada (INMET, 29/12/2026) alagam rua e córrego sem sensor local avisando morador e comércio antes da água entrar.
+O painel sai pelo workflow de Pages a partir da branch principal.
+Antes de publicar, rode `npm run build` e `npm test` na raiz e confira
+o medidor de nível com o exemplo de chuva forte. Firmware não sobe por
+Pages: ele é gravado no aparelho a partir de `firmware/`, com a
+credencial do broker fora do código, e a troca fica anotada com a data
+e o número do sensor.
 
-IoT de alerta de alagamento local: sensor de nível ESP32 com firmware, telemetria MQTT, limiar por rua, tempo até o limiar, autonomia de bateria e painel de simulação para morador e comércio.
+## Sinais de que está saudável
 
-## Fatos deste documento
+O monitoramento horário abre a página publicada e procura o título do
+painel. No aparelho, saúde é leitura chegando no intervalo esperado,
+bateria acima do piso declarado e limiar da rua igual ao configurado.
+Se a telemetria parar e o painel continuar no ar, o defeito é do
+sensor ou do broker, não da página.
 
-- Campos de entrada: nivelCm, taxaCmH, limiarCm, bateriaPct, tipoLocal.
-- Fontes com data: chuva (2026-12-29); sensor (2026-12-31).
-- Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
-- Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
-- Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.
+## Quando o alerta não vem
 
-## Verificação
+Diagnóstico em ordem: a rua passou do limiar de verdade ou foi só
+poça? O sensor mede distância até a água, então galho e lixo debaixo
+dele fingem nível alto. Depois confira energia, sinal de rede do
+aparelho e se o tópico MQTT do sensor é o mesmo que o painel assina.
+Erro de leitura fora da faixa é descartado pelo validador em
+`src/lib/validators.js` e aparece como ausência, nunca como zero.
 
-Os gates do repositório cobrem lint, design, código morto, links, tipos, testes com coverage, fuzz, build, console silencioso, axe, regressão visual, performance, segredos, SAST e dependências. O resultado de cada rodada fica no CI do HEAD publicado e no log do lote.
+## Voltar atrás sem perder a rua
 
-## Limite honesto
+Rollback do painel é republicar o commit anterior pelo Pages, sem
+tocar no firmware. Rollback de firmware é regravar a versão anterior
+guardada junto do aparelho e confirmar a primeira leitura depois da
+troca. Limiar errado não se corrige com rollback: ajusta-se o limiar
+da rua e registra-se o motivo, porque rua que alaga cedo tem limiar
+menor que rua alta.
 
-Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+## Quem chamar e o que registrar
+
+O mantenedor do repositório recebe o relato pelo canal privado de
+segurança quando houver dado de morador envolvido, e por issue comum
+quando for só leitura errada. Todo episódio anota rua, horário da
+chuva, nível medido, limiar vigente e o que a calçada mostrou, para o
+próximo ajuste nascer de fato e não de memória.

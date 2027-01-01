@@ -85,3 +85,12 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+@media (forced-colors: active) {
+  /* Cores forcadas do sistema: estado e foco nunca so por cor propria. */
+  .botao-principal,.botao-secundario,.barra-botao,.aba { border: 1px solid CanvasText; forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input, select, textarea { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-current] { outline: 2px solid Highlight; }
+}

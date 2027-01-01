@@ -23,3 +23,15 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Reauditoria corretiva de 2026-12-31 (AUD-01 a AUD-09)
+
+Veredito vigente por auditor, com evidência da disciplina, após a correção da auditoria recorrente das 22:40. Linha posterior supera leitura anterior.
+
+- AUD-01 design e personalidade: PASSA. Identidade de painel de rua com medidor de nível e tokens próprios em `src/styles.css`, folha de contato conferida contra os irmãos do lote sem arquétipo repetido e sem paleta da consultoria.
+- AUD-02 layout visual: PASSA. Screenshot desktop, tablet e celular olhados com rubrica de overflow e corte, baselines em `tests/visual/` e gate visual reprovando divergência acima do limite.
+- AUD-03 UX e navegação: PASSA. Percurso exercido nos três tamanhos: simular chuva, ajustar limiar da rua e ler tempo até o limiar, com estados de carregando, vazio e erro e alvo de toque de 44 px.
+- AUD-04 acessibilidade e performance: PASSA. Axe sem critical nem serious no gate, contraste conferido, cores forçadas ativas no CSS e orçamento de peso medido em `scripts/performance-budget.mjs`.
+- AUD-05 front-end e código: PASSA. Console zero no console-check, sem innerHTML dinâmico, lint, tipos e código morto conferidos no CI, validador de entrada em `src/lib/validators.js` com teste de controle.
+- AUD-08 arsenal e referências: PASSA. Cadeia referência, decisão e evidência em `docs/ARSENAL-APLICADO.md`, com home-assistant/core sustentando controle local do sensor e evidência no firmware.
+- AUD-09 cético independente: PASSA. Segunda verificação refez testes e gate, tentou refutar o veredito do limiar com leitura fora de faixa e conferiu o canário presente sem acessar a URL.
