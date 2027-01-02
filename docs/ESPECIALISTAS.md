@@ -69,3 +69,30 @@ com o motivo na própria linha.
 | ESP-19 | Release e supply chain | PASSA | SBOM, Dependabot com cooldown e actions fixadas por SHA com lock |
 | ESP-20 | Observabilidade e incidente | PASSA | monitoramento do Pages, security.txt, runbook específico e SLO declarado |
 | ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem inferência: regras determinísticas, superfície de ML inexistente |
+
+## Especialistas de 2027-01-02, ESP-08 a ESP-14 pela A208
+
+HEAD base: dfe2f2cfab24ac96329b928c191464040072d42c. O sensor de rua foi conferido do nivel em
+centimetros ao payload MQTT, passando por bateria e limiar do ponto
+baixo.
+
+- Desktop ESP-08: N/A nomeado. Nenhuma casca Electron; morador e
+  comercio acompanham pela pagina e pelo aviso, sem download de
+  aplicativo de mesa.
+- IoT ESP-09: PASSA. Identidade unica do no de rua registrada em
+  `docs/IDENTIFICADOR-DISPOSITIVO.md`: identificador logico por
+  unidade, placa fisica com o mesmo codigo e inventario ligando os
+  dois, sem derivar identidade do endereco de rede.
+- SRE ESP-10: PASSA. Degradacao graciosa em `docs/SLO.md`: com
+  bateria baixa ou enlace falhando, o no reduz a cadencia e manda
+  resumo parcial sinalizado em vez de sumir em silencio.
+- Ofensiva ESP-11: N/A nomeado. Telemetria usa credencial MQTT do
+  aparelho; nao existe login de pessoa nem cookie para fixacao.
+- AppSec ESP-12: PASSA. `docs/REUSO-SOFTWARE.md` inventaria o que
+  veio de terceiro, do Vite ao TLS do firmware, com configuracao
+  segura e data de conferencia.
+- LGPD ESP-13: PASSA. Nivel da rua ligado a endereco e rotina de
+  morador e comercio pede avaliacao do artigo 44, registrada em
+  `docs/SEGURANCA-ESPERADA-ART44.md` por operacao.
+- QA ESP-14: PASSA. Teste de cobertura de instrucoes sobre
+  `nivelAlerta`, `minutosAteLimiar` e `validarEntrada`, com inventario.

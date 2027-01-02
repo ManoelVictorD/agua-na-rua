@@ -23,3 +23,16 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Modo degradado do no de rua, 2027-01-02
+
+Gatilho: bateria abaixo de vinte por cento, enlace MQTT falhando ou
+nivel subindo mais rapido que a cadencia normal. Reducao: cadencia
+menor fora do alerta, resumo parcial com nivel, taxa e bateria quando
+o enlace volta, e alerta local preservado mesmo sem rede. Limite
+aceito: resumo atrasado e sinalizado com horario da leitura, nunca
+apresentado como tempo real. Sinalizacao: payload declara bateria e
+minutos ate o limiar, e a pagina mostra o atraso. Exercicio:
+simulador nos quatro niveis de alerta cobre a reducao; retorno a
+cadencia cheia com bateria trocada e enlace estavel. A degradacao
+corta trabalho do no, nao gera rajada de retransmissao.
