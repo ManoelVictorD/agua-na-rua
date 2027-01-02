@@ -36,3 +36,12 @@ minutos ate o limiar, e a pagina mostra o atraso. Exercicio:
 simulador nos quatro niveis de alerta cobre a reducao; retorno a
 cadencia cheia com bateria trocada e enlace estavel. A degradacao
 corta trabalho do no, nao gera rajada de retransmissao.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-02)
+
+Chama uma pessoa quando o nivel sobe e o aviso para de chegar, seja
+por sensor mudo, pagina que nao atualiza ou alerta que nao dispara
+no limiar declarado, porque agua na rua vira agua dentro de casa em
+minutos e o morador confia no silencio como sinal de rua seca.
+Leitura atrasada com o atraso mostrado na tela espera a proxima
+rodada sem acordar ninguem.

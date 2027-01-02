@@ -96,3 +96,27 @@ baixo.
   `docs/SEGURANCA-ESPERADA-ART44.md` por operacao.
 - QA ESP-14: PASSA. Teste de cobertura de instrucoes sobre
   `nivelAlerta`, `minutosAteLimiar` e `validarEntrada`, com inventario.
+
+## ESP-15 a ESP-21 (2027-01-02)
+
+Passada de aplicacao das sete praticas da fila de elevacao sobre o
+HEAD base 43d215e667c1111e6563c7b6af1fca9a97c86dd1. Matriz da celula
+por celula, com N/A nomeado pela superficie buscada no codigo:
+
+- ESP-15: N/A. A pagina do sensor nao mostra fotografia nem desenho de
+  conteudo; os PNG sao icone, captura de loja e baseline de teste.
+- ESP-16: PASSA. Titulo unico e descritivo do aviso de agua na rua;
+  nivel de alerta e endereco monitorado nao aparecem no titulo.
+- ESP-17: PASSA. O registro do service worker deixou de engolir a
+  falha em silencio e passou a declarar o motivo no lugar; check-links
+  justificado e as capturas comentadas de sw.js e navegador.mjs foram
+  relidas sem mudanca de comportamento.
+- ESP-18: PASSA. .env.example novo lista APP_URL, BASE_URL e
+  CHROMIUM_EXECUTABLE, alem de CI e GITHUB_TOKEN da plataforma, sem
+  valor real; protecao de .env acrescentada ao .gitignore.
+- ESP-19: PASSA. dependency-review restrito a pull_request, com
+  fail-on-severity high e action por SHA completo no ci.yml relido.
+- ESP-20: PASSA. docs/SLO.md ganhou o criterio de chamado para alerta
+  que para de chegar com a rua enchendo.
+- ESP-21: N/A. Nivel de alerta e minutos ate o limiar sao conta
+  deterministica sobre a leitura do sensor; sem modelo treinado.

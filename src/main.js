@@ -130,7 +130,7 @@ function iniciar() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').then((registro) => {
       registrarSyncPeriodico(registro, navigator.permissions);
-    }).catch(() => {});
+    }).catch(() => { /* Sem service worker o sensor local continua avisando na pagina aberta. */ });
   }
 }
 iniciar();
